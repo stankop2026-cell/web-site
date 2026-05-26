@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advokatska kancelarija Petrović | Advokat Dragan i Stanko Petrović</title>
+    <meta name="description" content="Advokatska kancelarija Petrović – stručna pravna pomoć u oblasti krivičnog prava, parničnog postupka i upisa u katastar. Više od 40 godina iskustva.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy:        #0f1d35;
+            --navy-light:  #1a2f52;
+            --gold:        #c8a951;
+            --gold-light:  #d9bf7a;
+            --gold-dark:   #a8893a;
+            --white:       #ffffff;
+            --off-white:   #f8f6f0;
+            --text:        #2c2c2c;
+            --text-light:  #5a5a5a;
+            --border:      #e5dfd2;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.6rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all .4s ease;
+        }
+
+        .navbar.scrolled {
+            background: var(--navy);
+            padding: 1rem 2.5rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,.35);
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon { color: var(--gold); font-size: 1.6rem; }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .logo-sub {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: .65rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,.82);
+            text-decoration: none;
+            font-size: .82rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            transition: color .3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width .3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--gold) !important;
+            color: var(--navy) !important;
+            padding: .6rem 1.5rem;
+            border-radius: 2px;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px; height: 2px;
+            background: var(--white);
+            transition: all .3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 15% 60%, rgba(200,169,81,.1) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 20%, rgba(200,169,81,.06) 0%, transparent 45%),
+                linear-gradient(150deg, #0f1d35 0%, #162540 55%, #0a1422 100%);
+        }
+
+        .hero-grid-overlay {
+            position: absolute; inset: 0;
+            opacity: .03;
+            background-image:
+                linear-gradient(rgba(200,169,81,1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200,169,81,1) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 880px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: rgba(200,169,81,.12);
+            border: 1px solid rgba(200,169,81,.3);
+            color: var(--gold);
+            padding: .45rem 1.2rem;
+            border-radius: 50px;
+            font-size: .75rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            color: var(--white);
+            font-weight: 700;
+            letter-spacing: -.02em;
+            margin-bottom: .4rem;
+        }
+
+        .hero-title span { color: var(--gold); }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(.95rem, 1.8vw, 1.2rem);
+            color: rgba(255,255,255,.55);
+            font-style: italic;
+            letter-spacing: .05em;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero-divider {
+            width: 55px; height: 2px;
+            background: var(--gold);
+            margin: 1.4rem auto;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,.68);
+            max-width: 620px;
+            margin: 0 auto 2.8rem;
+            line-height: 1.85;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .9rem 2.2rem;
+            border-radius: 2px;
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all .3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary { background: var(--gold); color: var(--navy); }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,169,81,.3); }
+
+        .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.28); }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .4rem;
+            color: rgba(255,255,255,.35);
+            font-size: .68rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            animation: bounce 2.2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50%      { transform: translateX(-50%) translateY(9px); }
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: var(--gold);
+            padding: 1.4rem 2.5rem;
+        }
+
+        .stats-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: rgba(15,29,53,.65);
+            font-weight: 500;
+            margin-top: .2rem;
+        }
+
+        /* ── SHARED SECTION ── */
+        section { padding: 6rem 2.5rem; }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--gold-dark);
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            margin-bottom: .65rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.7rem);
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: .8rem;
+        }
+
+        .title-line {
+            width: 50px; height: 3px;
+            background: var(--gold);
+            margin: 1.2rem 0 1.7rem;
+        }
+
+        .section-subtitle {
+            font-size: .97rem;
+            color: var(--text-light);
+            max-width: 580px;
+            line-height: 1.85;
+        }
+
+        /* ── SERVICES ── */
+        #usluge { background: var(--off-white); }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .services-header .title-line,
+        .team-header .title-line { margin: 1.2rem auto 1.7rem; }
+
+        .services-header .section-subtitle,
+        .team-header .section-subtitle { margin: 0 auto; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.4rem;
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s ease;
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { transform: translateY(-6px); box-shadow: 0 22px 52px rgba(15,29,53,.11); }
+
+        .service-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: rgba(200,169,81,.12);
+            position: absolute;
+            top: .8rem; right: 1.4rem;
+            line-height: 1;
+        }
+
+        .service-icon {
+            width: 54px; height: 54px;
+            background: rgba(200,169,81,.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-dark);
+            font-size: 1.25rem;
+            margin-bottom: 1.4rem;
+            transition: all .3s;
+        }
+
+        .service-card:hover .service-icon { background: var(--gold); color: var(--navy); }
+
+        .service-title { font-size: 1.25rem; color: var(--navy); margin-bottom: .9rem; }
+
+        .service-desc { font-size: .9rem; color: var(--text-light); margin-bottom: 1.4rem; line-height: 1.8; }
+
+        .service-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+
+        .service-list li {
+            font-size: .87rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: flex-start;
+            gap: .6rem;
+        }
+
+        .service-list li::before {
+            content: '';
+            width: 5px; height: 5px;
+            background: var(--gold);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: .56rem;
+        }
+
+        /* ── WHY US ── */
+        #zasto-mi {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #zasto-mi::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 0% 100%, rgba(200,169,81,.09) 0%, transparent 55%),
+                radial-gradient(ellipse at 100% 0%,  rgba(200,169,81,.06) 0%, transparent 50%);
+        }
+
+        #zasto-mi .section-title { color: var(--white); }
+
+        .why-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .why-left .section-subtitle { color: rgba(255,255,255,.6); }
+
+        .why-features { display: flex; flex-direction: column; gap: 2rem; margin-top: 2.5rem; }
+
+        .why-feature { display: flex; gap: 1.2rem; align-items: flex-start; }
+
+        .why-feature-icon {
+            width: 50px; height: 50px;
+            flex-shrink: 0;
+            border: 1px solid rgba(200,169,81,.3);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.05rem;
+            transition: all .3s;
+        }
+
+        .why-feature:hover .why-feature-icon { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+        .why-feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--white);
+            margin-bottom: .3rem;
+        }
+
+        .why-feature-text { font-size: .88rem; color: rgba(255,255,255,.58); line-height: 1.75; }
+
+        .why-right {
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(200,169,81,.15);
+            border-radius: 3px;
+            padding: 3rem;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            opacity: .35;
+            line-height: .5;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: rgba(255,255,255,.82);
+            line-height: 1.85;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .quote-author { display: flex; align-items: center; gap: .9rem; }
+
+        .quote-line { width: 28px; height: 1px; background: var(--gold); }
+
+        .quote-name {
+            font-size: .78rem;
+            color: var(--gold);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .why-numbers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2.8rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255,255,255,.08);
+            text-align: center;
+        }
+
+        .why-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); }
+        .why-num-label { font-size: .78rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .1em; }
+
+        /* ── TEAM ── */
+        #tim { background: var(--white); }
+
+        .team-header { text-align: center; margin-bottom: 3.5rem; }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .team-card-inner {
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            transition: box-shadow .3s, transform .3s;
+        }
+
+        .team-card:hover .team-card-inner { box-shadow: 0 22px 52px rgba(15,29,53,.1); transform: translateY(-5px); }
+
+        .team-photo {
+            height: 270px;
+            background: linear-gradient(140deg, #162540 0%, #0f1d35 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-photo::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0;
+            height: 45%;
+            background: linear-gradient(to top, rgba(15,29,53,.55), transparent);
+        }
+
+        .team-photo-icon { font-size: 5rem; color: rgba(200,169,81,.25); position: relative; z-index: 1; }
+
+        .team-badge {
+            position: absolute;
+            top: 1.4rem; right: 1.4rem;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: .32rem .8rem;
+            border-radius: 2px;
+        }
+
+        .team-info { padding: 2rem; }
+
+        .team-name { font-size: 1.45rem; color: var(--navy); margin-bottom: .15rem; }
+
+        .team-role {
+            font-size: .78rem;
+            color: var(--gold-dark);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .team-divider { width: 38px; height: 2px; background: var(--gold); margin-bottom: 1.2rem; }
+
+        .team-bio { font-size: .88rem; color: var(--text-light); line-height: 1.85; margin-bottom: 1.4rem; }
+
+        .team-achievements { display: flex; flex-direction: column; gap: .48rem; }
+
+        .team-achievement {
+            display: flex;
+            align-items: flex-start;
+            gap: .7rem;
+            font-size: .84rem;
+            color: var(--text-light);
+        }
+
+        .team-achievement i { color: var(--gold); font-size: .72rem; width: 14px; margin-top: .28rem; flex-shrink: 0; }
+
+        .team-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.4rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .team-contact a {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .82rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color .3s;
+        }
+
+        .team-contact a i { color: var(--gold); }
+        .team-contact a:hover { color: var(--gold-dark); }
+
+        /* ── CONTACT ── */
+        #kontakt { background: var(--off-white); }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.45fr;
+            gap: 4rem;
+        }
+
+        .contact-info { display: flex; flex-direction: column; gap: 2.5rem; }
+
+        .contact-block h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: .4rem; }
+
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-top: .9rem; }
+
+        .contact-icon {
+            width: 42px; height: 42px; flex-shrink: 0;
+            background: var(--navy);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold); font-size: .88rem;
+        }
+
+        .contact-item-label {
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: #999;
+            font-weight: 500;
+            margin-bottom: .12rem;
+        }
+
+        .contact-item-value { font-size: .93rem; color: var(--text); font-weight: 500; }
+        .contact-item-value a { color: var(--text); text-decoration: none; transition: color .3s; }
+        .contact-item-value a:hover { color: var(--gold-dark); }
+
+        .attorneys-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+        .attorney-contact-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 1.4rem;
+        }
+
+        .attorney-contact-name {
+            font-family: 'Playfair Display', serif;
+            font-size: .98rem;
+            color: var(--navy);
+            margin-bottom: .7rem;
+            padding-bottom: .5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .attorney-contact-detail {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .82rem;
+            color: var(--text-light);
+            margin-bottom: .45rem;
+        }
+
+        .attorney-contact-detail i { color: var(--gold); width: 13px; font-size: .75rem; }
+        .attorney-contact-detail a { color: var(--text-light); text-decoration: none; transition: color .3s; }
+        .attorney-contact-detail a:hover { color: var(--gold-dark); }
+
+        .map-placeholder {
+            margin-top: 2rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .map-header {
+            padding: .9rem 1.4rem;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .map-header i { color: var(--gold); }
+        .map-header span { color: var(--white); font-size: .83rem; }
+
+        .map-iframe-container {
+            position: relative;
+            width: 100%;
+            height: 240px;
+        }
+
+        .map-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Contact form */
+        .contact-form-wrap {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 3rem;
+        }
+
+        .form-title { font-size: 1.45rem; color: var(--navy); margin-bottom: .4rem; }
+        .form-subtitle { font-size: .88rem; color: var(--text-light); margin-bottom: 1.8rem; }
+
+        .form-group { margin-bottom: 1.4rem; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .form-label {
+            display: block;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: .45rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: .82rem 1rem;
+            border: 1px solid #d8d2c6;
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            font-size: .9rem;
+            color: var(--text);
+            background: var(--off-white);
+            transition: border-color .3s, box-shadow .3s;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(200,169,81,.1);
+            background: var(--white);
+        }
+
+        .form-control::placeholder { color: #b0a898; }
+
+        textarea.form-control { resize: vertical; min-height: 130px; }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a8a8a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: .95rem;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .3s;
+        }
+
+        .btn-submit:hover { background: var(--gold); color: var(--navy); box-shadow: 0 8px 24px rgba(200,169,81,.3); }
+
+        .form-success {
+            display: none;
+            background: rgba(200,169,81,.1);
+            border: 1px solid var(--gold);
+            border-radius: 2px;
+            padding: .9rem 1.4rem;
+            color: var(--navy);
+            font-size: .87rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            padding: 3.5rem 2.5rem 1.5rem;
+            color: rgba(255,255,255,.55);
+        }
+
+        .footer-content { max-width: 1100px; margin: 0 auto; }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--white);
+            display: block;
+            margin-bottom: .9rem;
+        }
+
+        .footer-brand p { font-size: .86rem; line-height: 1.75; max-width: 270px; }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: .92rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+
+        .footer-links a { color: rgba(255,255,255,.52); text-decoration: none; font-size: .86rem; transition: color .3s; }
+        .footer-links a:hover { color: var(--gold); }
+
+        .footer-gold-line {
+            display: inline-block;
+            width: 30px; height: 1px;
+            background: var(--gold);
+            margin-right: .5rem;
+            vertical-align: middle;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: .8rem;
+        }
+
+        /* ── SCROLL TO TOP ── */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            width: 44px; height: 44px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            opacity: 0; visibility: hidden;
+            transition: all .3s;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
+            z-index: 100;
+        }
+
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: var(--gold-light); transform: translateY(-3px); }
+
+        /* ── FADE ANIMATIONS ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .fd1 { transition-delay: .12s; }
+        .fd2 { transition-delay: .26s; }
+        .fd3 { transition-delay: .40s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .why-layout,
+            .team-grid,
+            .contact-layout { grid-template-columns: 1fr; }
+
+            .why-right { padding: 2rem; }
+
+            .stats-grid { grid-template-columns: repeat(3,1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .hamburger { display: flex; }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: var(--navy);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.2rem;
+                z-index: 1000;
+            }
+
+            .nav-links.open { display: flex; }
+            .nav-links a { font-size: 1.1rem; }
+
+            .stats-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+
+            .form-row,
+            .attorneys-contact { grid-template-columns: 1fr; }
+
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+
+            .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+
+            section { padding: 4.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+    <a href="#" class="navbar-logo">
+        <i class="fas fa-balance-scale logo-icon"></i>
+        <div>
+            <span class="logo-text">AK Petrović</span>
+            <span class="logo-sub">Advokati Dragan &amp; Stanko Petrović</span>
+        </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#usluge">Oblasti rada</a></li>
+        <li><a href="#zasto-mi">Zašto mi</a></li>
+        <li><a href="#tim">Advokati</a></li>
+        <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-balance-scale"></i>
+            Advokatska kancelarija Petrović
+        </div>
+
+        <h1 class="hero-title">
+            Vaša pravna zaštita<br>
+            <span>je naša misija</span>
+        </h1>
+
+        <p class="hero-subtitle">Advokati Dragan Petrović i Stanko Petrović</p>
+
+        <div class="hero-divider"></div>
+
+        <p class="hero-description">
+            Pružamo stručnu i pouzdanu pravnu pomoć zasnovanu na decenijama sudske i advokatske prakse.
+            Svaki predmet tretiramo individualno — štiteći vaše interese sa znanjem, iskustvom i integritetom.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-primary">
+                <i class="fas fa-calendar-check"></i>
+                Zakažite konsultacije
+            </a>
+            <a href="#usluge" class="btn btn-outline">
+                <i class="fas fa-arrow-right"></i>
+                Oblasti rada
+            </a>
+        </div>
+    </div>
+
+    <a href="#usluge" class="hero-scroll">
+        <span>Saznajte više</span>
+        <i class="fas fa-chevron-down"></i>
+    </a>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     STATS BAR
+══════════════════════════════════════ -->
+<div class="stats-bar">
+    <div class="stats-grid">
+        <div>
+            <div class="stat-number">40+</div>
+            <div class="stat-label">Godina iskustva</div>
+        </div>
+        <div>
+            <div class="stat-number">3</div>
+            <div class="stat-label">Oblasti prava</div>
+        </div>
+        <div>
+            <div class="stat-number">2</div>
+            <div class="stat-label">Iskusna advokata</div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SERVICES
+══════════════════════════════════════ -->
+<section id="usluge">
+    <div class="container">
+        <div class="services-header fade-up">
+            <span class="section-tag">Šta radimo</span>
+            <h2 class="section-title">Oblasti pravne prakse</h2>
+            <div class="title-line"></div>
+            <p class="section-subtitle">
+                Naša advokatska kancelarija pruža stručnu pravnu pomoć zasnovanu na višegodišnjem iskustvu
+                i poznavanju pravnog sistema Srbije.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card fade-up fd1">
+                <span class="service-number">01</span>
+                <div class="service-icon"><i class="fas fa-gavel"></i></div>
+                <h3 class="service-title">Krivično pravo</h3>
+                <p class="service-desc">
+                    U svetu krivičnog prava, pravovremena i stručna odbrana je od presudnog značaja.
+                    Pružamo kompletnu pravnu podršku u svim fazama krivičnog postupka — od prvog saslušanja
+                    do postupaka po pravnim lekovima.
+                </p>
+                <ul class="service-list">
+                    <li>Odbrana okrivljenih u postupcima za sva krivična dela</li>
+                    <li>Zastupanje oštećenih i ostvarivanje imovinskopravnih zahteva</li>
+                    <li>Sastavljanje krivičnih prijava, prigovora i žalbi</li>
+                    <li>Savetovanje o merama pritvora i obezbeđenja prisustva</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-up fd2">
+                <span class="service-number">02</span>
+                <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                <h3 class="service-title">Parnični postupak</h3>
+                <p class="service-desc">
+                    Zastupamo fizička i pravna lica u svim vrstama imovinskih i građanskih sporova,
+                    štiteći vaše interese pred sudovima opšte i posebne nadležnosti.
+                </p>
+                <ul class="service-list">
+                    <li>Naknada štete (materijalna i nematerijalna)</li>
+                    <li>Ugovorno pravo — raskid, poništaj, ispunjenje obaveza</li>
+                    <li>Stvarno pravo — sporovi oko svojine, državine i nepokretnosti</li>
+                    <li>Porodični i nasledni sporovi, ostavinski postupci</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-up fd3">
+                <span class="service-number">03</span>
+                <div class="service-icon"><i class="fas fa-file-contract"></i></div>
+                <h3 class="service-title">Upis u katastar nepokretnosti</h3>
+                <p class="service-desc">
+                    Kao ovlašćeni profesionalni korisnik Republičkog geodetskog zavoda, pružamo uslugu
+                    elektronskog podnošenja zahteva (eŠalter) za upis u katastar.
+                </p>
+                <ul class="service-list">
+                    <li>Uknjižba prava svojine — kupoprodaja, poklon, nasleđivanje</li>
+                    <li>Brisanje tereta i hipoteka — digitalno slanje brisovnica</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     WHY US
+══════════════════════════════════════ -->
+<section id="zasto-mi">
+    <div class="container">
+        <div class="why-layout">
+            <div class="why-left fade-up">
+                <span class="section-tag" style="color:var(--gold)">Naše vrednosti</span>
+                <h2 class="section-title">Zašto izabrati<br>kancelariju Petrović?</h2>
+                <div class="title-line"></div>
+                <p class="section-subtitle">
+                    Svakome klijentu pristupamo individualno i posvećeno — od prvog razgovora do konačne odluke.
+                </p>
+
+                <div class="why-features">
+                    <div class="why-feature">
+                        <div class="why-feature-icon"><i class="fas fa-award"></i></div>
+                        <div>
+                            <div class="why-feature-title">Stručnost i iskustvo</div>
+                            <p class="why-feature-text">Više od 40 godina iskustva u pravosuđu — od sudačke klupe do advokatske prakse. Znanje koje se stiče godinama rada na najtežim predmetima.</p>
+                        </div>
+                    </div>
+
+                    <div class="why-feature">
+                        <div class="why-feature-icon"><i class="fas fa-eye"></i></div>
+                        <div>
+                            <div class="why-feature-title">Transparentnost</div>
+                            <p class="why-feature-text">Klijenti su u svakom trenutku informisani o toku postupka i realnim izgledima za uspeh. Nema skrivenih informacija ni iznenađenja.</p>
+                        </div>
+                    </div>
+
+                    <div class="why-feature">
+                        <div class="why-feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div>
+                            <div class="why-feature-title">Poverenje i diskrecija</div>
+                            <p class="why-feature-text">Diskrecija i etički kodeks advokature su temelj našeg poslovanja. Vaše poverenje je naša najveća obaveza i odgovornost.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-right fade-up fd2">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">
+                    Pravo nije samo skup pravila — ono je instrument zaštite dostojanstva,
+                    slobode i interesa svakog čoveka. Naša obaveza je da to pravo ostvarimo u vašu korist.
+                </p>
+                <div class="quote-author">
+                    <div class="quote-line"></div>
+                    <span class="quote-name">Advokatska kancelarija Petrović</span>
+                </div>
+
+                <div class="why-numbers">
+                    <div>
+                        <div class="why-num">40+</div>
+                        <div class="why-num-label">Godina u struci</div>
+                    </div>
+                    <div>
+                        <div class="why-num">15+</div>
+                        <div class="why-num-label">Godina u Višem sudu</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:2.5rem">
+                    <a href="#kontakt" class="btn btn-primary" style="width:100%;justify-content:center">
+                        <i class="fas fa-phone"></i>
+                        Kontaktirajte nas danas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     TEAM
+══════════════════════════════════════ -->
+<section id="tim">
+    <div class="container">
+        <div class="team-header fade-up">
+            <span class="section-tag">Naš tim</span>
+            <h2 class="section-title">Upoznajte advokate</h2>
+            <div class="title-line"></div>
+        </div>
+
+        <div class="team-grid">
+            <!-- Dragan -->
+            <div class="team-card fade-up fd1">
+                <div class="team-card-inner">
+                    <div class="team-photo">
+                        <i class="fas fa-user-tie team-photo-icon"></i>
+                        <span class="team-badge">Osnivač</span>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Dragan Petrović</h3>
+                        <div class="team-role">Advokat — Osnivač kancelarije</div>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">
+                            Dragan Petrović je iskusni pravnik sa više od 40 godina radnog iskustva u pravnoj struci.
+                            Nakon završetka Pravnog fakulteta u Sarajevu 1985. godine i pripravničkog staža u Opštinskom
+                            sudu u Loznici, radio je kao šef pravne službe u preduzeću „7. juli". Od 1989. do 2025. godine
+                            bio je sudija — najpre u Osnovnom sudu, a od 2010. u Višem sudu u Šapcu, gde je obavljao i
+                            dužnost predsednika Građanskog odeljenja.
+                        </p>
+                        <div class="team-achievements">
+                            <div class="team-achievement">
+                                <i class="fas fa-graduation-cap"></i>
+                                Pravni fakultet, Sarajevo — 1985.
+                            </div>
+                            <div class="team-achievement">
+                                <i class="fas fa-gavel"></i>
+                                Sudija Osnovnog i Višeg suda u Šapcu (1989–2025)
+                            </div>
+                            <div class="team-achievement">
+                                <i class="fas fa-star"></i>
+                                Predsednik Građanskog odeljenja — Viši sud Šabac
+                            </div>
+                            <div class="team-achievement">
+                                <i class="fas fa-briefcase"></i>
+                                40+ godina iskustva u pravnoj struci
+                            </div>
+                        </div>
+                        <div class="team-contact">
+                            <a href="tel:0693101168"><i class="fas fa-phone"></i>069 310 1168</a>
+                            <a href="mailto:draganpetrovicgdobric@gmail.com"><i class="fas fa-envelope"></i>draganpetrovicgdobric@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stanko -->
+            <div class="team-card fade-up fd2">
+                <div class="team-card-inner">
+                    <div class="team-photo">
+                        <i class="fas fa-user-tie team-photo-icon"></i>
+                        <span class="team-badge">Advokat</span>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Stanko Petrović</h3>
+                        <div class="team-role">Advokat</div>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">
+                            Stanko Petrović je diplomirani pravnik koji je stručnost gradio kroz akademsko obrazovanje
+                            na Pravnom fakultetu za privredu i pravosuđe u Novom Sadu i dvogodišnji pripravnički staž
+                            kod advokata (2021–2023). Od februara 2026. godine obavlja samostalnu advokatsku delatnost,
+                            donoseći moderan i energičan pristup rešavanju pravnih problema klijenata.
+                        </p>
+                        <div class="team-achievements">
+                            <div class="team-achievement">
+                                <i class="fas fa-graduation-cap"></i>
+                                Pravni fakultet za privredu i pravosuđe, Novi Sad
+                            </div>
+                            <div class="team-achievement">
+                                <i class="fas fa-certificate"></i>
+                                Pripravnički staž kod advokata (2021–2023)
+                            </div>
+                            <div class="team-achievement">
+                                <i class="fas fa-briefcase"></i>
+                                Samostalni advokat od februara 2026.
+                            </div>
+                        </div>
+                        <div class="team-contact">
+                            <a href="tel:0638750451"><i class="fas fa-phone"></i>063 875 0451</a>
+                            <a href="mailto:stanko.p@yahoo.com"><i class="fas fa-envelope"></i>stanko.p@yahoo.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<section id="kontakt">
+    <div class="container">
+        <div class="fade-up" style="margin-bottom:3rem">
+            <span class="section-tag">Javite nam se</span>
+            <h2 class="section-title">Kontaktirajte nas</h2>
+            <div class="title-line"></div>
+            <p class="section-subtitle">
+                Zakažite inicijalne konsultacije. Tu smo da odgovorimo na sva vaša pravna pitanja.
+            </p>
+        </div>
+
+        <div class="contact-layout">
+            <!-- Left col -->
+            <div class="contact-info fade-up">
+                <div class="contact-block">
+                    <h3>Adresa kancelarije</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <div class="contact-item-label">Lokacija</div>
+                            <div class="contact-item-value">Pop Lukina 8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-block">
+                    <h3>Direktan kontakt</h3>
+                    <div class="attorneys-contact">
+                        <div class="attorney-contact-card">
+                            <div class="attorney-contact-name">Dragan Petrović</div>
+                            <div class="attorney-contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:0693101168">069 310 1168</a>
+                            </div>
+                            <div class="attorney-contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:draganpetrovicgdobric@gmail.com" style="word-break:break-all;font-size:.75rem">draganpetrovicgdobric@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="attorney-contact-card">
+                            <div class="attorney-contact-name">Stanko Petrović</div>
+                            <div class="attorney-contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:0638750451">063 875 0451</a>
+                            </div>
+                            <div class="attorney-contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:stanko.p@yahoo.com">stanko.p@yahoo.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-placeholder">
+                    <div class="map-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Pop Lukina 8 — Pronađite nas</span>
+                    </div>
+                    <!-- Zameniti src sa pravim Google Maps embed linkom -->
+                    <div class="map-iframe-container">
+                        <iframe
+                            src="https://www.google.com/maps?q=Pop+Lukina+8,+Šabac,+Srbija&output=embed"
+                            allowfullscreen
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Adresa kancelarije">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right col: form -->
+            <div class="contact-form-wrap fade-up fd2">
+                <h3 class="form-title">Pošaljite upit</h3>
+                <p class="form-subtitle">Odgovaramo u roku od 24 sata u radnim danima.</p>
+
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ime</label>
+                            <input type="text" class="form-control" placeholder="Vaše ime" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Prezime</label>
+                            <input type="text" class="form-control" placeholder="Vaše prezime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Telefon</label>
+                            <input type="tel" class="form-control" placeholder="Vaš broj telefona">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" class="form-control" placeholder="vas@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Oblast prava</label>
+                        <select class="form-control form-select">
+                            <option value="">Izaberite oblast</option>
+                            <option>Krivično pravo</option>
+                            <option>Parnični postupak (Građansko pravo)</option>
+                            <option>Upis u katastar nepokretnosti</option>
+                            <option>Ostalo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Poruka</label>
+                        <textarea class="form-control" placeholder="Opišite ukratko vaš pravni problem ili pitanje..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane" style="margin-right:.5rem"></i>
+                        Pošaljite upit
+                    </button>
+
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle" style="color:var(--gold);margin-right:.5rem"></i>
+                        Hvala! Vaša poruka je primljena. Javićemo vam se u najkraćem roku.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="footer-brand-name">Advokatska kancelarija Petrović</span>
+                <p>Stručna pravna pomoć zasnovana na decenijama iskustva i poznavanju pravnog sistema Srbije. Pop Lukina 8.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Oblasti rada</h4>
+                <ul class="footer-links">
+                    <li><a href="#usluge">Krivično pravo</a></li>
+                    <li><a href="#usluge">Parnični postupak</a></li>
+                    <li><a href="#usluge">Upis u katastar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:0693101168">069 310 1168 — Dragan</a></li>
+                    <li><a href="tel:0638750451">063 875 0451 — Stanko</a></li>
+                    <li><a href="#kontakt">Pošaljite upit</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Advokatska kancelarija Petrović. Sva prava zadržana.</span>
+            <span>Pop Lukina 8</span>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Nazad na vrh">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+
+<script>
+    /* ── Navbar scroll ── */
+    const navbar   = document.getElementById('navbar');
+    const scrollBtn = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        navbar.classList.toggle('scrolled', y > 80);
+        scrollBtn.classList.toggle('visible', y > 500);
+    });
+
+    /* ── Hamburger menu ── */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('open');
+        });
+    });
+
+    /* ── Scroll-to-top ── */
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Fade-in on scroll ── */
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    /* ── Contact form ── */
+    document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const msg = document.getElementById('formSuccess');
+        msg.style.display = 'block';
+        e.target.reset();
+        setTimeout(() => { msg.style.display = 'none'; }, 6000);
+    });
+</script>
+
+</body>
+</html>
