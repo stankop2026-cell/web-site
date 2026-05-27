@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#0f1d35">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -51,7 +54,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: all .4s ease;
+            transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
         }
 
         .navbar.scrolled {
@@ -80,8 +83,8 @@
         .logo-sub {
             display: block;
             font-family: 'Inter', sans-serif;
-            font-size: .65rem;
-            letter-spacing: .15em;
+            font-size: .7rem;
+            letter-spacing: .12em;
             text-transform: uppercase;
             color: var(--gold);
             font-weight: 400;
@@ -149,9 +152,28 @@
         .hamburger.active span:nth-child(2) { opacity: 0; }
         .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
 
+        .lang-toggle {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.28);
+            color: rgba(255,255,255,.7);
+            padding: .38rem .8rem;
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .3s;
+            line-height: 1;
+        }
+
+        .lang-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
         /* ── HERO ── */
         #hero {
             min-height: 100vh;
+            min-height: 100svh;
             background: var(--navy);
             display: flex;
             align-items: center;
@@ -162,6 +184,7 @@
 
         .hero-bg {
             position: absolute; inset: 0;
+            transform: translateZ(0);
             background:
                 radial-gradient(ellipse at 15% 60%, rgba(200,169,81,.1) 0%, transparent 55%),
                 radial-gradient(ellipse at 85% 20%, rgba(200,169,81,.06) 0%, transparent 45%),
@@ -175,6 +198,8 @@
                 linear-gradient(rgba(200,169,81,1) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(200,169,81,1) 1px, transparent 1px);
             background-size: 60px 60px;
+            pointer-events: none;
+            transform: translateZ(0);
         }
 
         .hero-content {
@@ -185,21 +210,6 @@
             padding: 2rem;
         }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: .5rem;
-            background: rgba(200,169,81,.12);
-            border: 1px solid rgba(200,169,81,.3);
-            color: var(--gold);
-            padding: .45rem 1.2rem;
-            border-radius: 50px;
-            font-size: .75rem;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            font-weight: 500;
-            margin-bottom: 2rem;
-        }
 
         .hero-title {
             font-size: clamp(2.4rem, 5vw, 4.2rem);
@@ -213,10 +223,10 @@
 
         .hero-subtitle {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(.95rem, 1.8vw, 1.2rem);
-            color: rgba(255,255,255,.55);
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+            color: rgba(255,255,255,.65);
             font-style: italic;
-            letter-spacing: .05em;
+            letter-spacing: .04em;
             margin-bottom: 1.6rem;
         }
 
@@ -227,12 +237,12 @@
         }
 
         .hero-description {
-            font-size: 1rem;
-            color: rgba(255,255,255,.68);
+            font-size: 1.02rem;
+            color: rgba(255,255,255,.78);
             max-width: 620px;
             margin: 0 auto 2.8rem;
             line-height: 1.85;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .hero-actions {
@@ -267,15 +277,16 @@
 
         .hero-scroll {
             position: absolute;
+            will-change: transform;
             bottom: 2.5rem; left: 50%;
             transform: translateX(-50%);
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: .4rem;
-            color: rgba(255,255,255,.35);
-            font-size: .68rem;
-            letter-spacing: .18em;
+            color: rgba(255,255,255,.45);
+            font-size: .72rem;
+            letter-spacing: .14em;
             text-transform: uppercase;
             text-decoration: none;
             animation: bounce 2.2s infinite;
@@ -302,20 +313,22 @@
         }
 
         .stat-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2rem;
             font-weight: 700;
             color: var(--navy);
             line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.02em;
         }
 
         .stat-label {
-            font-size: .75rem;
+            font-size: .78rem;
             text-transform: uppercase;
-            letter-spacing: .12em;
-            color: rgba(15,29,53,.65);
+            letter-spacing: .08em;
+            color: rgba(15,29,53,.72);
             font-weight: 500;
-            margin-top: .2rem;
+            margin-top: .25rem;
         }
 
         /* ── SHARED SECTION ── */
@@ -326,9 +339,9 @@
         .section-tag {
             display: inline-block;
             color: var(--gold-dark);
-            font-size: .75rem;
+            font-size: .78rem;
             font-weight: 600;
-            letter-spacing: .22em;
+            letter-spacing: .14em;
             text-transform: uppercase;
             margin-bottom: .65rem;
         }
@@ -397,13 +410,15 @@
         .service-card:hover { transform: translateY(-6px); box-shadow: 0 22px 52px rgba(15,29,53,.11); }
 
         .service-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.8rem;
-            font-weight: 700;
-            color: rgba(200,169,81,.12);
+            font-family: 'Inter', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(200,169,81,.1);
             position: absolute;
-            top: .8rem; right: 1.4rem;
+            top: .6rem; right: 1.2rem;
             line-height: 1;
+            letter-spacing: -.04em;
+            font-variant-numeric: tabular-nums;
         }
 
         .service-icon {
@@ -421,18 +436,19 @@
 
         .service-card:hover .service-icon { background: var(--gold); color: var(--navy); }
 
-        .service-title { font-size: 1.25rem; color: var(--navy); margin-bottom: .9rem; }
+        .service-title { font-size: 1.3rem; color: var(--navy); margin-bottom: .9rem; }
 
-        .service-desc { font-size: .9rem; color: var(--text-light); margin-bottom: 1.4rem; line-height: 1.8; }
+        .service-desc { font-size: .95rem; color: var(--text-light); margin-bottom: 1.4rem; line-height: 1.82; }
 
         .service-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
 
         .service-list li {
-            font-size: .87rem;
+            font-size: .9rem;
             color: var(--text-light);
             display: flex;
             align-items: flex-start;
             gap: .6rem;
+            line-height: 1.6;
         }
 
         .service-list li::before {
@@ -492,12 +508,12 @@
 
         .why-feature-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             color: var(--white);
-            margin-bottom: .3rem;
+            margin-bottom: .35rem;
         }
 
-        .why-feature-text { font-size: .88rem; color: rgba(255,255,255,.58); line-height: 1.75; }
+        .why-feature-text { font-size: .92rem; color: rgba(255,255,255,.72); line-height: 1.78; }
 
         .why-right {
             background: rgba(255,255,255,.04);
@@ -517,9 +533,9 @@
 
         .quote-text {
             font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            color: rgba(255,255,255,.82);
-            line-height: 1.85;
+            font-size: 1.18rem;
+            color: rgba(255,255,255,.88);
+            line-height: 1.88;
             font-style: italic;
             margin-bottom: 2rem;
         }
@@ -529,9 +545,9 @@
         .quote-line { width: 28px; height: 1px; background: var(--gold); }
 
         .quote-name {
-            font-size: .78rem;
+            font-size: .8rem;
             color: var(--gold);
-            letter-spacing: .12em;
+            letter-spacing: .1em;
             text-transform: uppercase;
             font-weight: 500;
         }
@@ -546,8 +562,8 @@
             text-align: center;
         }
 
-        .why-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); }
-        .why-num-label { font-size: .78rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .1em; }
+        .why-num { font-family: 'Inter', sans-serif; font-size: 2.8rem; font-weight: 700; color: var(--gold); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+        .why-num-label { font-size: .8rem; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .08em; }
 
         /* ── TEAM ── */
         #tim { background: var(--white); }
@@ -606,9 +622,9 @@
         .team-name { font-size: 1.45rem; color: var(--navy); margin-bottom: .15rem; }
 
         .team-role {
-            font-size: .78rem;
+            font-size: .8rem;
             color: var(--gold-dark);
-            letter-spacing: .12em;
+            letter-spacing: .1em;
             text-transform: uppercase;
             font-weight: 600;
             margin-bottom: 1.2rem;
@@ -616,15 +632,15 @@
 
         .team-divider { width: 38px; height: 2px; background: var(--gold); margin-bottom: 1.2rem; }
 
-        .team-bio { font-size: .88rem; color: var(--text-light); line-height: 1.85; margin-bottom: 1.4rem; }
+        .team-bio { font-size: .93rem; color: var(--text-light); line-height: 1.85; margin-bottom: 1.4rem; }
 
-        .team-achievements { display: flex; flex-direction: column; gap: .48rem; }
+        .team-achievements { display: flex; flex-direction: column; gap: .52rem; }
 
         .team-achievement {
             display: flex;
             align-items: flex-start;
             gap: .7rem;
-            font-size: .84rem;
+            font-size: .88rem;
             color: var(--text-light);
         }
 
@@ -677,10 +693,10 @@
         }
 
         .contact-item-label {
-            font-size: .72rem;
+            font-size: .75rem;
             text-transform: uppercase;
-            letter-spacing: .1em;
-            color: #999;
+            letter-spacing: .08em;
+            color: #888;
             font-weight: 500;
             margin-bottom: .12rem;
         }
@@ -760,8 +776,8 @@
             padding: 3rem;
         }
 
-        .form-title { font-size: 1.45rem; color: var(--navy); margin-bottom: .4rem; }
-        .form-subtitle { font-size: .88rem; color: var(--text-light); margin-bottom: 1.8rem; }
+        .form-title { font-size: 1.5rem; color: var(--navy); margin-bottom: .4rem; }
+        .form-subtitle { font-size: .92rem; color: var(--text-light); margin-bottom: 1.8rem; line-height: 1.7; }
 
         .form-group { margin-bottom: 1.4rem; }
 
@@ -769,9 +785,9 @@
 
         .form-label {
             display: block;
-            font-size: .75rem;
+            font-size: .78rem;
             font-weight: 600;
-            letter-spacing: .09em;
+            letter-spacing: .07em;
             text-transform: uppercase;
             color: var(--navy);
             margin-bottom: .45rem;
@@ -783,7 +799,7 @@
             border: 1px solid #d8d2c6;
             border-radius: 2px;
             font-family: 'Inter', sans-serif;
-            font-size: .9rem;
+            font-size: .93rem;
             color: var(--text);
             background: var(--off-white);
             transition: border-color .3s, box-shadow .3s;
@@ -917,7 +933,7 @@
         .fade-up {
             opacity: 0;
             transform: translateY(28px);
-            transition: opacity .7s ease, transform .7s ease;
+            transition: opacity .6s ease, transform .6s ease;
         }
 
         .fade-up.visible { opacity: 1; transform: translateY(0); }
@@ -977,16 +993,17 @@
     <a href="#" class="navbar-logo">
         <i class="fas fa-balance-scale logo-icon"></i>
         <div>
-            <span class="logo-text">AK Petrović</span>
+            <span class="logo-text">Kancelarija Petrović</span>
             <span class="logo-sub">Advokati Dragan &amp; Stanko Petrović</span>
         </div>
     </a>
 
     <ul class="nav-links" id="navLinks">
-        <li><a href="#usluge">Oblasti rada</a></li>
-        <li><a href="#zasto-mi">Zašto mi</a></li>
-        <li><a href="#tim">Advokati</a></li>
-        <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+        <li><a href="#usluge" data-i18n="nav_services">Oblasti rada</a></li>
+        <li><a href="#zasto-mi" data-i18n="nav_why">Zašto mi</a></li>
+        <li><a href="#tim" data-i18n="nav_team">Advokati</a></li>
+        <li><a href="#kontakt" class="nav-cta" data-i18n="nav_contact">Kontakt</a></li>
+        <li><button class="lang-toggle" id="langToggle">EN</button></li>
     </ul>
 
     <div class="hamburger" id="hamburger">
@@ -1003,21 +1020,16 @@
     <div class="hero-grid-overlay"></div>
 
     <div class="hero-content">
-        <div class="hero-badge">
-            <i class="fas fa-balance-scale"></i>
-            Advokatska kancelarija Petrović
-        </div>
-
-        <h1 class="hero-title">
+        <h1 class="hero-title" data-i18n-html="hero_title">
             Vaša pravna zaštita<br>
             <span>je naša misija</span>
         </h1>
 
-        <p class="hero-subtitle">Advokati Dragan Petrović i Stanko Petrović</p>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">Advokati Dragan Petrović i Stanko Petrović</p>
 
         <div class="hero-divider"></div>
 
-        <p class="hero-description">
+        <p class="hero-description" data-i18n="hero_desc">
             Pružamo stručnu i pouzdanu pravnu pomoć zasnovanu na decenijama sudske i advokatske prakse.
             Svaki predmet tretiramo individualno — štiteći vaše interese sa znanjem, iskustvom i integritetom.
         </p>
@@ -1025,17 +1037,17 @@
         <div class="hero-actions">
             <a href="#kontakt" class="btn btn-primary">
                 <i class="fas fa-calendar-check"></i>
-                Zakažite konsultacije
+                <span data-i18n="hero_btn1">Zakažite konsultacije</span>
             </a>
             <a href="#usluge" class="btn btn-outline">
                 <i class="fas fa-arrow-right"></i>
-                Oblasti rada
+                <span data-i18n="hero_btn2">Oblasti rada</span>
             </a>
         </div>
     </div>
 
     <a href="#usluge" class="hero-scroll">
-        <span>Saznajte više</span>
+        <span data-i18n="hero_scroll">Saznajte više</span>
         <i class="fas fa-chevron-down"></i>
     </a>
 </section>
@@ -1048,15 +1060,15 @@
     <div class="stats-grid">
         <div>
             <div class="stat-number">40+</div>
-            <div class="stat-label">Godina iskustva</div>
+            <div class="stat-label" data-i18n="stat_1">Godina iskustva</div>
         </div>
         <div>
             <div class="stat-number">3</div>
-            <div class="stat-label">Oblasti prava</div>
+            <div class="stat-label" data-i18n="stat_2">Oblasti prava</div>
         </div>
         <div>
             <div class="stat-number">2</div>
-            <div class="stat-label">Iskusna advokata</div>
+            <div class="stat-label" data-i18n="stat_3">Iskusnih advokata</div>
         </div>
     </div>
 </div>
@@ -1068,10 +1080,10 @@
 <section id="usluge">
     <div class="container">
         <div class="services-header fade-up">
-            <span class="section-tag">Šta radimo</span>
-            <h2 class="section-title">Oblasti pravne prakse</h2>
+            <span class="section-tag" data-i18n="services_tag">Šta radimo</span>
+            <h2 class="section-title" data-i18n="services_title">Oblasti pravne prakse</h2>
             <div class="title-line"></div>
-            <p class="section-subtitle">
+            <p class="section-subtitle" data-i18n="services_subtitle">
                 Naša advokatska kancelarija pruža stručnu pravnu pomoć zasnovanu na višegodišnjem iskustvu
                 i poznavanju pravnog sistema Srbije.
             </p>
@@ -1081,13 +1093,13 @@
             <div class="service-card fade-up fd1">
                 <span class="service-number">01</span>
                 <div class="service-icon"><i class="fas fa-gavel"></i></div>
-                <h3 class="service-title">Krivično pravo</h3>
-                <p class="service-desc">
+                <h3 class="service-title" data-i18n="s1_title">Krivično pravo</h3>
+                <p class="service-desc" data-i18n="s1_desc">
                     U svetu krivičnog prava, pravovremena i stručna odbrana je od presudnog značaja.
                     Pružamo kompletnu pravnu podršku u svim fazama krivičnog postupka — od prvog saslušanja
                     do postupaka po pravnim lekovima.
                 </p>
-                <ul class="service-list">
+                <ul class="service-list" data-i18n-html="s1_list">
                     <li>Odbrana okrivljenih u postupcima za sva krivična dela</li>
                     <li>Zastupanje oštećenih i ostvarivanje imovinskopravnih zahteva</li>
                     <li>Sastavljanje krivičnih prijava, prigovora i žalbi</li>
@@ -1098,12 +1110,12 @@
             <div class="service-card fade-up fd2">
                 <span class="service-number">02</span>
                 <div class="service-icon"><i class="fas fa-handshake"></i></div>
-                <h3 class="service-title">Parnični postupak</h3>
-                <p class="service-desc">
+                <h3 class="service-title" data-i18n="s2_title">Parnični postupak</h3>
+                <p class="service-desc" data-i18n="s2_desc">
                     Zastupamo fizička i pravna lica u svim vrstama imovinskih i građanskih sporova,
                     štiteći vaše interese pred sudovima opšte i posebne nadležnosti.
                 </p>
-                <ul class="service-list">
+                <ul class="service-list" data-i18n-html="s2_list">
                     <li>Naknada štete (materijalna i nematerijalna)</li>
                     <li>Ugovorno pravo — raskid, poništaj, ispunjenje obaveza</li>
                     <li>Stvarno pravo — sporovi oko svojine, državine i nepokretnosti</li>
@@ -1114,12 +1126,12 @@
             <div class="service-card fade-up fd3">
                 <span class="service-number">03</span>
                 <div class="service-icon"><i class="fas fa-file-contract"></i></div>
-                <h3 class="service-title">Upis u katastar nepokretnosti</h3>
-                <p class="service-desc">
+                <h3 class="service-title" data-i18n="s3_title">Upis u katastar nepokretnosti</h3>
+                <p class="service-desc" data-i18n="s3_desc">
                     Kao ovlašćeni profesionalni korisnik Republičkog geodetskog zavoda, pružamo uslugu
                     elektronskog podnošenja zahteva (eŠalter) za upis u katastar.
                 </p>
-                <ul class="service-list">
+                <ul class="service-list" data-i18n-html="s3_list">
                     <li>Uknjižba prava svojine — kupoprodaja, poklon, nasleđivanje</li>
                     <li>Brisanje tereta i hipoteka — digitalno slanje brisovnica</li>
                 </ul>
@@ -1136,10 +1148,10 @@
     <div class="container">
         <div class="why-layout">
             <div class="why-left fade-up">
-                <span class="section-tag" style="color:var(--gold)">Naše vrednosti</span>
-                <h2 class="section-title">Zašto izabrati<br>kancelariju Petrović?</h2>
+                <span class="section-tag" style="color:var(--gold)" data-i18n="why_tag">Naše vrednosti</span>
+                <h2 class="section-title" data-i18n-html="why_title">Zašto izabrati<br>kancelariju Petrović?</h2>
                 <div class="title-line"></div>
-                <p class="section-subtitle">
+                <p class="section-subtitle" data-i18n="why_subtitle">
                     Svakome klijentu pristupamo individualno i posvećeno — od prvog razgovora do konačne odluke.
                 </p>
 
@@ -1147,24 +1159,24 @@
                     <div class="why-feature">
                         <div class="why-feature-icon"><i class="fas fa-award"></i></div>
                         <div>
-                            <div class="why-feature-title">Stručnost i iskustvo</div>
-                            <p class="why-feature-text">Više od 40 godina iskustva u pravosuđu — od sudačke klupe do advokatske prakse. Znanje koje se stiče godinama rada na najtežim predmetima.</p>
+                            <div class="why-feature-title" data-i18n="why_f1_title">Stručnost i iskustvo</div>
+                            <p class="why-feature-text" data-i18n="why_f1_text">Više od 40 godina iskustva u pravosuđu — od sudačke klupe do advokatske prakse. Znanje koje se stiče godinama rada na najtežim predmetima.</p>
                         </div>
                     </div>
 
                     <div class="why-feature">
                         <div class="why-feature-icon"><i class="fas fa-eye"></i></div>
                         <div>
-                            <div class="why-feature-title">Transparentnost</div>
-                            <p class="why-feature-text">Klijenti su u svakom trenutku informisani o toku postupka i realnim izgledima za uspeh. Nema skrivenih informacija ni iznenađenja.</p>
+                            <div class="why-feature-title" data-i18n="why_f2_title">Transparentnost</div>
+                            <p class="why-feature-text" data-i18n="why_f2_text">Klijenti su u svakom trenutku informisani o toku postupka i realnim izgledima za uspeh. Nema skrivenih informacija ni iznenađenja.</p>
                         </div>
                     </div>
 
                     <div class="why-feature">
                         <div class="why-feature-icon"><i class="fas fa-shield-alt"></i></div>
                         <div>
-                            <div class="why-feature-title">Poverenje i diskrecija</div>
-                            <p class="why-feature-text">Diskrecija i etički kodeks advokature su temelj našeg poslovanja. Vaše poverenje je naša najveća obaveza i odgovornost.</p>
+                            <div class="why-feature-title" data-i18n="why_f3_title">Poverenje i diskrecija</div>
+                            <p class="why-feature-text" data-i18n="why_f3_text">Diskrecija i etički kodeks advokature su temelj našeg poslovanja. Vaše poverenje je naša najveća obaveza i odgovornost.</p>
                         </div>
                     </div>
                 </div>
@@ -1172,30 +1184,30 @@
 
             <div class="why-right fade-up fd2">
                 <div class="quote-mark">"</div>
-                <p class="quote-text">
+                <p class="quote-text" data-i18n="quote_text">
                     Pravo nije samo skup pravila — ono je instrument zaštite dostojanstva,
                     slobode i interesa svakog čoveka. Naša obaveza je da to pravo ostvarimo u vašu korist.
                 </p>
                 <div class="quote-author">
                     <div class="quote-line"></div>
-                    <span class="quote-name">Advokatska kancelarija Petrović</span>
+                    <span class="quote-name" data-i18n="quote_author">Advokatska kancelarija Petrović</span>
                 </div>
 
                 <div class="why-numbers">
                     <div>
                         <div class="why-num">40+</div>
-                        <div class="why-num-label">Godina u struci</div>
+                        <div class="why-num-label" data-i18n="why_n1_label">Godina u struci</div>
                     </div>
                     <div>
                         <div class="why-num">15+</div>
-                        <div class="why-num-label">Godina u Višem sudu</div>
+                        <div class="why-num-label" data-i18n="why_n2_label">Godina u Višem sudu</div>
                     </div>
                 </div>
 
                 <div style="margin-top:2.5rem">
                     <a href="#kontakt" class="btn btn-primary" style="width:100%;justify-content:center">
                         <i class="fas fa-phone"></i>
-                        Kontaktirajte nas danas
+                        <span data-i18n="why_cta">Kontaktirajte nas danas</span>
                     </a>
                 </div>
             </div>
@@ -1210,8 +1222,8 @@
 <section id="tim">
     <div class="container">
         <div class="team-header fade-up">
-            <span class="section-tag">Naš tim</span>
-            <h2 class="section-title">Upoznajte advokate</h2>
+            <span class="section-tag" data-i18n="team_tag">Naš tim</span>
+            <h2 class="section-title" data-i18n="team_title">Upoznajte advokate</h2>
             <div class="title-line"></div>
         </div>
 
@@ -1221,13 +1233,13 @@
                 <div class="team-card-inner">
                     <div class="team-photo">
                         <i class="fas fa-user-tie team-photo-icon"></i>
-                        <span class="team-badge">Osnivač</span>
+                        <span class="team-badge" data-i18n="d_badge">Osnivač</span>
                     </div>
                     <div class="team-info">
                         <h3 class="team-name">Dragan Petrović</h3>
-                        <div class="team-role">Advokat — Osnivač kancelarije</div>
+                        <div class="team-role" data-i18n="d_role">Advokat — Osnivač kancelarije</div>
                         <div class="team-divider"></div>
-                        <p class="team-bio">
+                        <p class="team-bio" data-i18n="d_bio">
                             Dragan Petrović je iskusni pravnik sa više od 40 godina radnog iskustva u pravnoj struci.
                             Nakon završetka Pravnog fakulteta u Sarajevu 1985. godine i pripravničkog staža u Opštinskom
                             sudu u Loznici, radio je kao šef pravne službe u preduzeću „7. juli". Od 1989. do 2025. godine
@@ -1237,19 +1249,19 @@
                         <div class="team-achievements">
                             <div class="team-achievement">
                                 <i class="fas fa-graduation-cap"></i>
-                                Pravni fakultet, Sarajevo — 1985.
+                                <span data-i18n="d_ach1">Pravni fakultet, Sarajevo — 1985.</span>
                             </div>
                             <div class="team-achievement">
                                 <i class="fas fa-gavel"></i>
-                                Sudija Osnovnog i Višeg suda u Šapcu (1989–2025)
+                                <span data-i18n="d_ach2">Sudija Osnovnog i Višeg suda u Šapcu (1989–2025)</span>
                             </div>
                             <div class="team-achievement">
                                 <i class="fas fa-star"></i>
-                                Predsednik Građanskog odeljenja — Viši sud Šabac
+                                <span data-i18n="d_ach3">Predsednik Građanskog odeljenja — Viši sud Šabac</span>
                             </div>
                             <div class="team-achievement">
                                 <i class="fas fa-briefcase"></i>
-                                40+ godina iskustva u pravnoj struci
+                                <span data-i18n="d_ach4">40+ godina iskustva u pravnoj struci</span>
                             </div>
                         </div>
                         <div class="team-contact">
@@ -1265,13 +1277,13 @@
                 <div class="team-card-inner">
                     <div class="team-photo">
                         <i class="fas fa-user-tie team-photo-icon"></i>
-                        <span class="team-badge">Advokat</span>
+                        <span class="team-badge" data-i18n="s_badge">Advokat</span>
                     </div>
                     <div class="team-info">
                         <h3 class="team-name">Stanko Petrović</h3>
-                        <div class="team-role">Advokat</div>
+                        <div class="team-role" data-i18n="s_role">Advokat</div>
                         <div class="team-divider"></div>
-                        <p class="team-bio">
+                        <p class="team-bio" data-i18n="s_bio">
                             Stanko Petrović je diplomirani pravnik koji je stručnost gradio kroz akademsko obrazovanje
                             na Pravnom fakultetu za privredu i pravosuđe u Novom Sadu i dvogodišnji pripravnički staž
                             kod advokata (2021–2023). Od februara 2026. godine obavlja samostalnu advokatsku delatnost,
@@ -1280,15 +1292,15 @@
                         <div class="team-achievements">
                             <div class="team-achievement">
                                 <i class="fas fa-graduation-cap"></i>
-                                Pravni fakultet za privredu i pravosuđe, Novi Sad
+                                <span data-i18n="s_ach1">Pravni fakultet za privredu i pravosuđe, Novi Sad</span>
                             </div>
                             <div class="team-achievement">
                                 <i class="fas fa-certificate"></i>
-                                Pripravnički staž kod advokata (2021–2023)
+                                <span data-i18n="s_ach2">Pripravnički staž kod advokata (2021–2023)</span>
                             </div>
                             <div class="team-achievement">
                                 <i class="fas fa-briefcase"></i>
-                                Samostalni advokat od februara 2026.
+                                <span data-i18n="s_ach3">Samostalni advokat od februara 2026.</span>
                             </div>
                         </div>
                         <div class="team-contact">
@@ -1309,10 +1321,10 @@
 <section id="kontakt">
     <div class="container">
         <div class="fade-up" style="margin-bottom:3rem">
-            <span class="section-tag">Javite nam se</span>
-            <h2 class="section-title">Kontaktirajte nas</h2>
+            <span class="section-tag" data-i18n="contact_tag">Javite nam se</span>
+            <h2 class="section-title" data-i18n="contact_title">Kontaktirajte nas</h2>
             <div class="title-line"></div>
-            <p class="section-subtitle">
+            <p class="section-subtitle" data-i18n="contact_subtitle">
                 Zakažite inicijalne konsultacije. Tu smo da odgovorimo na sva vaša pravna pitanja.
             </p>
         </div>
@@ -1321,18 +1333,18 @@
             <!-- Left col -->
             <div class="contact-info fade-up">
                 <div class="contact-block">
-                    <h3>Adresa kancelarije</h3>
+                    <h3 data-i18n="contact_addr_h3">Adresa kancelarije</h3>
                     <div class="contact-item">
                         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
-                            <div class="contact-item-label">Lokacija</div>
-                            <div class="contact-item-value">Pop Lukina 8</div>
+                            <div class="contact-item-label" data-i18n="contact_loc_label">Lokacija</div>
+                            <div class="contact-item-value">Pop Lukina 8, Loznica</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="contact-block">
-                    <h3>Direktan kontakt</h3>
+                    <h3 data-i18n="contact_direct_h3">Direktan kontakt</h3>
                     <div class="attorneys-contact">
                         <div class="attorney-contact-card">
                             <div class="attorney-contact-name">Dragan Petrović</div>
@@ -1362,12 +1374,11 @@
                 <div class="map-placeholder">
                     <div class="map-header">
                         <i class="fas fa-map-marker-alt"></i>
-                        <span>Pop Lukina 8 — Pronađite nas</span>
+                        <span data-i18n="contact_map_header">Pop Lukina 8, Loznica — Pronađite nas</span>
                     </div>
-                    <!-- Zameniti src sa pravim Google Maps embed linkom -->
                     <div class="map-iframe-container">
                         <iframe
-                            src="https://www.google.com/maps?q=Pop+Lukina+8,+Šabac,+Srbija&output=embed"
+                            src="https://www.google.com/maps?q=Pop+Lukina+8,+Loznica,+Srbija&output=embed"
                             allowfullscreen
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"
@@ -1379,56 +1390,56 @@
 
             <!-- Right col: form -->
             <div class="contact-form-wrap fade-up fd2">
-                <h3 class="form-title">Pošaljite upit</h3>
-                <p class="form-subtitle">Odgovaramo u roku od 24 sata u radnim danima.</p>
+                <h3 class="form-title" data-i18n="form_title">Pošaljite upit</h3>
+                <p class="form-subtitle" data-i18n="form_subtitle">Odgovaramo u roku od 24 sata u radnim danima.</p>
 
                 <form id="contactForm">
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">Ime</label>
-                            <input type="text" class="form-control" placeholder="Vaše ime" required>
+                            <label class="form-label" data-i18n="form_fname">Ime</label>
+                            <input type="text" class="form-control" data-i18n-placeholder="form_ph_fname" placeholder="Vaše ime" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Prezime</label>
-                            <input type="text" class="form-control" placeholder="Vaše prezime" required>
+                            <label class="form-label" data-i18n="form_lname">Prezime</label>
+                            <input type="text" class="form-control" data-i18n-placeholder="form_ph_lname" placeholder="Vaše prezime" required>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">Telefon</label>
-                            <input type="tel" class="form-control" placeholder="Vaš broj telefona">
+                            <label class="form-label" data-i18n="form_phone">Telefon</label>
+                            <input type="tel" class="form-control" data-i18n-placeholder="form_ph_phone" placeholder="Vaš broj telefona">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">E-mail</label>
-                            <input type="email" class="form-control" placeholder="vas@email.com" required>
+                            <label class="form-label" data-i18n="form_email">E-mail</label>
+                            <input type="email" class="form-control" data-i18n-placeholder="form_ph_email" placeholder="vas@email.com" required>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Oblast prava</label>
+                        <label class="form-label" data-i18n="form_area">Oblast prava</label>
                         <select class="form-control form-select">
-                            <option value="">Izaberite oblast</option>
-                            <option>Krivično pravo</option>
-                            <option>Parnični postupak (Građansko pravo)</option>
-                            <option>Upis u katastar nepokretnosti</option>
-                            <option>Ostalo</option>
+                            <option value="" data-i18n="form_ph_area">Izaberite oblast</option>
+                            <option data-i18n="form_select_1">Krivično pravo</option>
+                            <option data-i18n="form_select_2">Parnični postupak (Građansko pravo)</option>
+                            <option data-i18n="form_select_3">Upis u katastar nepokretnosti</option>
+                            <option data-i18n="form_select_4">Ostalo</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Poruka</label>
-                        <textarea class="form-control" placeholder="Opišite ukratko vaš pravni problem ili pitanje..."></textarea>
+                        <label class="form-label" data-i18n="form_msg">Poruka</label>
+                        <textarea class="form-control" data-i18n-placeholder="form_ph_msg" placeholder="Opišite ukratko vaš pravni problem ili pitanje..."></textarea>
                     </div>
 
                     <button type="submit" class="btn-submit">
                         <i class="fas fa-paper-plane" style="margin-right:.5rem"></i>
-                        Pošaljite upit
+                        <span data-i18n="form_submit">Pošaljite upit</span>
                     </button>
 
                     <div class="form-success" id="formSuccess">
                         <i class="fas fa-check-circle" style="color:var(--gold);margin-right:.5rem"></i>
-                        Hvala! Vaša poruka je primljena. Javićemo vam se u najkraćem roku.
+                        <span data-i18n="form_success">Hvala! Vaša poruka je primljena. Javićemo vam se u najkraćem roku.</span>
                     </div>
                 </form>
             </div>
@@ -1445,31 +1456,31 @@
         <div class="footer-top">
             <div class="footer-brand">
                 <span class="footer-brand-name">Advokatska kancelarija Petrović</span>
-                <p>Stručna pravna pomoć zasnovana na decenijama iskustva i poznavanju pravnog sistema Srbije. Pop Lukina 8.</p>
+                <p data-i18n="footer_desc">Stručna pravna pomoć zasnovana na decenijama iskustva i poznavanju pravnog sistema Srbije. Pop Lukina 8, Loznica.</p>
             </div>
 
             <div class="footer-col">
-                <h4>Oblasti rada</h4>
+                <h4 data-i18n="footer_services_h">Oblasti rada</h4>
                 <ul class="footer-links">
-                    <li><a href="#usluge">Krivično pravo</a></li>
-                    <li><a href="#usluge">Parnični postupak</a></li>
-                    <li><a href="#usluge">Upis u katastar</a></li>
+                    <li><a href="#usluge" data-i18n="footer_f1">Krivično pravo</a></li>
+                    <li><a href="#usluge" data-i18n="footer_f2">Parnični postupak</a></li>
+                    <li><a href="#usluge" data-i18n="footer_f3">Upis u katastar</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h4>Kontakt</h4>
+                <h4 data-i18n="footer_contact_h">Kontakt</h4>
                 <ul class="footer-links">
                     <li><a href="tel:0693101168">069 310 1168 — Dragan</a></li>
                     <li><a href="tel:0638750451">063 875 0451 — Stanko</a></li>
-                    <li><a href="#kontakt">Pošaljite upit</a></li>
+                    <li><a href="#kontakt" data-i18n="footer_send">Pošaljite upit</a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <span>&copy; 2026 Advokatska kancelarija Petrović. Sva prava zadržana.</span>
-            <span>Pop Lukina 8</span>
+            <span data-i18n="footer_copy">&copy; 2026 Advokatska kancelarija Petrović. Sva prava zadržana.</span>
+            <span data-i18n="footer_addr">Pop Lukina 8, Loznica</span>
         </div>
     </div>
 </footer>
@@ -1480,15 +1491,170 @@
 
 
 <script>
-    /* ── Navbar scroll ── */
-    const navbar   = document.getElementById('navbar');
+    /* ══════════════════════════════════════
+       TRANSLATIONS
+    ══════════════════════════════════════ */
+    const translations = {
+        sr: {
+            nav_services: "Oblasti rada", nav_why: "Zašto mi", nav_team: "Advokati", nav_contact: "Kontakt",
+            hero_title: 'Vaša pravna zaštita<br><span>je naša misija</span>',
+            hero_subtitle: "Advokati Dragan Petrović i Stanko Petrović",
+            hero_desc: "Pružamo stručnu i pouzdanu pravnu pomoć zasnovanu na decenijama sudske i advokatske prakse. Svaki predmet tretiramo individualno — štiteći vaše interese sa znanjem, iskustvom i integritetom.",
+            hero_btn1: "Zakažite konsultacije", hero_btn2: "Oblasti rada", hero_scroll: "Saznajte više",
+            stat_1: "Godina iskustva", stat_2: "Oblasti prava", stat_3: "Iskusnih advokata",
+            services_tag: "Šta radimo", services_title: "Oblasti pravne prakse",
+            services_subtitle: "Naša advokatska kancelarija pruža stručnu pravnu pomoć zasnovanu na višegodišnjem iskustvu i poznavanju pravnog sistema Srbije.",
+            s1_title: "Krivično pravo",
+            s1_desc: "U svetu krivičnog prava, pravovremena i stručna odbrana je od presudnog značaja. Pružamo kompletnu pravnu podršku u svim fazama krivičnog postupka — od prvog saslušanja do postupaka po pravnim lekovima.",
+            s1_list: "<li>Odbrana okrivljenih u postupcima za sva krivična dela</li><li>Zastupanje oštećenih i ostvarivanje imovinskopravnih zahteva</li><li>Sastavljanje krivičnih prijava, prigovora i žalbi</li><li>Savetovanje o merama pritvora i obezbeđenja prisustva</li>",
+            s2_title: "Parnični postupak",
+            s2_desc: "Zastupamo fizička i pravna lica u svim vrstama imovinskih i građanskih sporova, štiteći vaše interese pred sudovima opšte i posebne nadležnosti.",
+            s2_list: "<li>Naknada štete (materijalna i nematerijalna)</li><li>Ugovorno pravo — raskid, poništaj, ispunjenje obaveza</li><li>Stvarno pravo — sporovi oko svojine, državine i nepokretnosti</li><li>Porodični i nasledni sporovi, ostavinski postupci</li>",
+            s3_title: "Upis u katastar nepokretnosti",
+            s3_desc: "Kao ovlašćeni profesionalni korisnik Republičkog geodetskog zavoda, pružamo uslugu elektronskog podnošenja zahteva (eŠalter) za upis u katastar.",
+            s3_list: "<li>Uknjižba prava svojine — kupoprodaja, poklon, nasleđivanje</li><li>Brisanje tereta i hipoteka — digitalno slanje brisovnica</li>",
+            why_tag: "Naše vrednosti", why_title: "Zašto izabrati<br>kancelariju Petrović?",
+            why_subtitle: "Svakome klijentu pristupamo individualno i posvećeno — od prvog razgovora do konačne odluke.",
+            why_f1_title: "Stručnost i iskustvo", why_f1_text: "Više od 40 godina iskustva u pravosuđu — od sudačke klupe do advokatske prakse. Znanje koje se stiče godinama rada na najtežim predmetima.",
+            why_f2_title: "Transparentnost", why_f2_text: "Klijenti su u svakom trenutku informisani o toku postupka i realnim izgledima za uspeh. Nema skrivenih informacija ni iznenađenja.",
+            why_f3_title: "Poverenje i diskrecija", why_f3_text: "Diskrecija i etički kodeks advokature su temelj našeg poslovanja. Vaše poverenje je naša najveća obaveza i odgovornost.",
+            quote_text: "Pravo nije samo skup pravila — ono je instrument zaštite dostojanstva, slobode i interesa svakog čoveka. Naša obaveza je da to pravo ostvarimo u vašu korist.",
+            quote_author: "Advokatska kancelarija Petrović",
+            why_n1_label: "Godina u struci", why_n2_label: "Godina u Višem sudu", why_cta: "Kontaktirajte nas danas",
+            team_tag: "Naš tim", team_title: "Upoznajte advokate",
+            d_badge: "Osnivač", d_role: "Advokat — Osnivač kancelarije",
+            d_bio: 'Dragan Petrović je iskusni pravnik sa više od 40 godina radnog iskustva u pravnoj struci. Nakon završetka Pravnog fakulteta u Sarajevu 1985. godine i pripravničkog staža u Opštinskom sudu u Loznici, radio je kao šef pravne službe u preduzeću „7. juli". Od 1989. do 2025. godine bio je sudija — najpre u Osnovnom sudu, a od 2010. u Višem sudu u Šapcu, gde je obavljao i dužnost predsednika Građanskog odeljenja.',
+            d_ach1: "Pravni fakultet, Sarajevo — 1985.", d_ach2: "Sudija Osnovnog i Višeg suda u Šapcu (1989–2025)",
+            d_ach3: "Predsednik Građanskog odeljenja — Viši sud Šabac", d_ach4: "40+ godina iskustva u pravnoj struci",
+            s_badge: "Advokat", s_role: "Advokat",
+            s_bio: "Stanko Petrović je diplomirani pravnik koji je stručnost gradio kroz akademsko obrazovanje na Pravnom fakultetu za privredu i pravosuđe u Novom Sadu i dvogodišnji pripravnički staž kod advokata (2021–2023). Od februara 2026. godine obavlja samostalnu advokatsku delatnost, donoseći moderan i energičan pristup rešavanju pravnih problema klijenata.",
+            s_ach1: "Pravni fakultet za privredu i pravosuđe, Novi Sad", s_ach2: "Pripravnički staž kod advokata (2021–2023)", s_ach3: "Samostalni advokat od februara 2026.",
+            contact_tag: "Javite nam se", contact_title: "Kontaktirajte nas",
+            contact_subtitle: "Zakažite inicijalne konsultacije. Tu smo da odgovorimo na sva vaša pravna pitanja.",
+            contact_addr_h3: "Adresa kancelarije", contact_loc_label: "Lokacija", contact_direct_h3: "Direktan kontakt",
+            contact_map_header: "Pop Lukina 8, Loznica — Pronađite nas",
+            form_title: "Pošaljite upit", form_subtitle: "Odgovaramo u roku od 24 sata u radnim danima.",
+            form_fname: "Ime", form_lname: "Prezime", form_phone: "Telefon", form_email: "E-mail",
+            form_area: "Oblast prava", form_msg: "Poruka",
+            form_ph_fname: "Vaše ime", form_ph_lname: "Vaše prezime", form_ph_phone: "Vaš broj telefona",
+            form_ph_email: "vas@email.com", form_ph_area: "Izaberite oblast",
+            form_ph_msg: "Opišite ukratko vaš pravni problem ili pitanje...",
+            form_select_1: "Krivično pravo", form_select_2: "Parnični postupak (Građansko pravo)",
+            form_select_3: "Upis u katastar nepokretnosti", form_select_4: "Ostalo",
+            form_submit: "Pošaljite upit",
+            form_success: "Hvala! Vaša poruka je primljena. Javićemo vam se u najkraćem roku.",
+            footer_desc: "Stručna pravna pomoć zasnovana na decenijama iskustva i poznavanju pravnog sistema Srbije. Pop Lukina 8, Loznica.",
+            footer_services_h: "Oblasti rada", footer_f1: "Krivično pravo", footer_f2: "Parnični postupak", footer_f3: "Upis u katastar",
+            footer_contact_h: "Kontakt", footer_send: "Pošaljite upit",
+            footer_copy: "© 2026 Advokatska kancelarija Petrović. Sva prava zadržana.",
+            footer_addr: "Pop Lukina 8, Loznica"
+        },
+        en: {
+            nav_services: "Practice Areas", nav_why: "Why Us", nav_team: "Attorneys", nav_contact: "Contact",
+            hero_title: 'Your Legal Protection<br><span>Is Our Mission</span>',
+            hero_subtitle: "Attorneys Dragan Petrović and Stanko Petrović",
+            hero_desc: "We provide expert and reliable legal assistance based on decades of judicial and legal practice. Every case is treated individually — protecting your interests with knowledge, experience, and integrity.",
+            hero_btn1: "Schedule a Consultation", hero_btn2: "Practice Areas", hero_scroll: "Learn more",
+            stat_1: "Years of experience", stat_2: "Areas of law", stat_3: "Experienced attorneys",
+            services_tag: "What We Do", services_title: "Areas of Legal Practice",
+            services_subtitle: "Our law firm provides expert legal assistance based on years of experience and in-depth knowledge of the Serbian legal system.",
+            s1_title: "Criminal Law",
+            s1_desc: "In criminal law, timely and expert defense is of paramount importance. We provide comprehensive legal support at every stage of criminal proceedings — from the first hearing through all appellate procedures.",
+            s1_list: "<li>Defense of the accused in proceedings for all criminal offenses</li><li>Representation of victims and enforcement of civil claims</li><li>Drafting of criminal complaints, objections, and appeals</li><li>Advising on detention and other measures to ensure presence</li>",
+            s2_title: "Civil Litigation",
+            s2_desc: "We represent individuals and legal entities in all types of property and civil disputes, protecting your interests before courts of general and special jurisdiction.",
+            s2_list: "<li>Compensation for damages (material and non-material)</li><li>Contract law — termination, annulment, performance of obligations</li><li>Property law — disputes over ownership, possession, and real estate</li><li>Family and inheritance disputes, probate proceedings</li>",
+            s3_title: "Real Estate Registry",
+            s3_desc: "As an authorized professional user of the Republic Geodetic Authority, we provide the service of electronically submitting requests (eŠalter) for real estate registry entries.",
+            s3_list: "<li>Registration of ownership rights — sale, gift, or inheritance</li><li>Removal of encumbrances and mortgages — digital submission of discharge documents</li>",
+            why_tag: "Our Values", why_title: "Why Choose<br>Kancelarija Petrović?",
+            why_subtitle: "We approach each client individually and with full dedication — from the first conversation to the final decision.",
+            why_f1_title: "Expertise & Experience", why_f1_text: "Over 40 years of experience in the judiciary — from the judge's bench to legal practice. Knowledge earned through years of work on the most demanding cases.",
+            why_f2_title: "Transparency", why_f2_text: "Clients are kept fully informed at every stage of the proceedings and given a realistic assessment of their prospects. No hidden information, no surprises.",
+            why_f3_title: "Trust & Discretion", why_f3_text: "Discretion and the ethical code of the bar association are the foundation of our work. Your trust is our greatest responsibility.",
+            quote_text: "Law is not merely a set of rules — it is an instrument for protecting the dignity, freedom, and interests of every person. Our commitment is to exercise that law in your favor.",
+            quote_author: "Law Office Petrović",
+            why_n1_label: "Years in the profession", why_n2_label: "Years at the High Court", why_cta: "Contact Us Today",
+            team_tag: "Our Team", team_title: "Meet Our Attorneys",
+            d_badge: "Founder", d_role: "Attorney — Founding Partner",
+            d_bio: 'Dragan Petrović is an experienced legal professional with over 40 years of practice in law. After graduating from the Faculty of Law in Sarajevo in 1985 and completing his clerkship at the Municipal Court in Loznica, he served as head of the legal department at enterprise "7. juli". From 1989 to 2025, he served as a judge — first at the Basic Court, and from 2010 at the High Court in Šabac, where he also served as President of the Civil Division.',
+            d_ach1: "Faculty of Law, Sarajevo — 1985", d_ach2: "Judge at Basic and High Court in Šabac (1989–2025)",
+            d_ach3: "President of the Civil Division — High Court Šabac", d_ach4: "40+ years of experience in the legal profession",
+            s_badge: "Attorney", s_role: "Attorney",
+            s_bio: "Stanko Petrović is a licensed attorney who built his expertise through academic education at the Faculty of Law for Economy and Judiciary in Novi Sad and a two-year apprenticeship with a law firm (2021–2023). Since February 2026, he has been practicing as an independent attorney, bringing a modern and dynamic approach to solving clients' legal challenges.",
+            s_ach1: "Faculty of Law for Economy and Judiciary, Novi Sad", s_ach2: "Apprenticeship with a law firm (2021–2023)", s_ach3: "Independent attorney since February 2026",
+            contact_tag: "Get in Touch", contact_title: "Contact Us",
+            contact_subtitle: "Schedule an initial consultation. We are here to answer all your legal questions.",
+            contact_addr_h3: "Office Address", contact_loc_label: "Location", contact_direct_h3: "Direct Contact",
+            contact_map_header: "Pop Lukina 8, Loznica — Find Us",
+            form_title: "Send an Inquiry", form_subtitle: "We respond within 24 hours on business days.",
+            form_fname: "First Name", form_lname: "Last Name", form_phone: "Phone", form_email: "E-mail",
+            form_area: "Area of Law", form_msg: "Message",
+            form_ph_fname: "Your first name", form_ph_lname: "Your last name", form_ph_phone: "Your phone number",
+            form_ph_email: "your@email.com", form_ph_area: "Select an area",
+            form_ph_msg: "Briefly describe your legal issue or question...",
+            form_select_1: "Criminal Law", form_select_2: "Civil Litigation",
+            form_select_3: "Real Estate Registry", form_select_4: "Other",
+            form_submit: "Send Inquiry",
+            form_success: "Thank you! Your message has been received. We will get back to you shortly.",
+            footer_desc: "Expert legal assistance based on decades of experience and knowledge of the Serbian legal system. Pop Lukina 8, Loznica.",
+            footer_services_h: "Practice Areas", footer_f1: "Criminal Law", footer_f2: "Civil Litigation", footer_f3: "Real Estate Registry",
+            footer_contact_h: "Contact", footer_send: "Send an Inquiry",
+            footer_copy: "© 2026 Law Office Petrović. All rights reserved.",
+            footer_addr: "Pop Lukina 8, Loznica"
+        }
+    };
+
+    /* ── Language state ── */
+    let currentLang = 'sr';
+
+    function applyLang() {
+        const t = translations[currentLang];
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (t[key] !== undefined) el.textContent = t[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+            const key = el.getAttribute('data-i18n-html');
+            if (t[key] !== undefined) el.innerHTML = t[key];
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (t[key] !== undefined) el.placeholder = t[key];
+        });
+
+        document.documentElement.lang = currentLang;
+        document.title = currentLang === 'sr'
+            ? 'Advokatska kancelarija Petrović | Advokat Dragan i Stanko Petrović'
+            : 'Law Office Petrović | Attorneys Dragan and Stanko Petrović';
+
+        const btn = document.getElementById('langToggle');
+        if (btn) btn.textContent = currentLang === 'sr' ? 'EN' : 'SR';
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'sr' ? 'en' : 'sr';
+        applyLang();
+    });
+
+    /* ── Navbar scroll (rAF throttled) ── */
+    const navbar    = document.getElementById('navbar');
     const scrollBtn = document.getElementById('scrollTop');
+    let ticking = false;
 
     window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        navbar.classList.toggle('scrolled', y > 80);
-        scrollBtn.classList.toggle('visible', y > 500);
-    });
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const y = window.scrollY;
+            navbar.classList.toggle('scrolled', y > 80);
+            scrollBtn.classList.toggle('visible', y > 500);
+            ticking = false;
+        });
+    }, { passive: true });
 
     /* ── Hamburger menu ── */
     const hamburger = document.getElementById('hamburger');
