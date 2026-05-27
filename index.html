@@ -30,7 +30,7 @@
             --border:      #e5dfd2;
         }
 
-        html { scroll-behavior: smooth; }
+        /* scroll-behavior removed — applied programmatically on anchor clicks only */
 
         body {
             font-family: 'Inter', sans-serif;
@@ -38,6 +38,7 @@
             background: var(--white);
             line-height: 1.7;
             overflow-x: hidden;
+            overflow-x: clip;
         }
 
         h1, h2, h3, h4 {
@@ -333,6 +334,12 @@
 
         /* ── SHARED SECTION ── */
         section { padding: 6rem 2.5rem; }
+
+        /* Skip rendering off-screen sections — avoids expensive repaints while scrolling */
+        #usluge, #zasto-mi, #tim, #kontakt {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 700px;
+        }
 
         .container { max-width: 1100px; margin: 0 auto; }
 
@@ -1681,6 +1688,17 @@
     }, { threshold: 0.08 });
 
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    /* ── Smooth scroll only for anchor clicks ── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', e => {
+            const target = document.querySelector(anchor.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
 
     /* ── Contact form ── */
     document.getElementById('contactForm').addEventListener('submit', e => {
