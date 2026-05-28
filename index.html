@@ -212,23 +212,13 @@
         }
 
 
-        .hero-title {
-            font-size: clamp(2.4rem, 5vw, 4.2rem);
-            color: var(--white);
-            font-weight: 700;
-            letter-spacing: -.02em;
-            margin-bottom: .4rem;
-        }
-
-        .hero-title span { color: var(--gold); }
-
         .hero-subtitle {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1rem, 1.8vw, 1.25rem);
-            color: rgba(255,255,255,.65);
-            font-style: italic;
-            letter-spacing: .04em;
-            margin-bottom: 1.6rem;
+            font-size: clamp(1.9rem, 3.8vw, 3rem);
+            color: rgba(255,255,255,.95);
+            font-weight: 700;
+            letter-spacing: -.01em;
+            margin-bottom: 0;
         }
 
         .hero-divider {
@@ -526,25 +516,11 @@
             background: rgba(255,255,255,.04);
             border: 1px solid rgba(200,169,81,.15);
             border-radius: 3px;
-            padding: 3rem;
-        }
-
-        .quote-mark {
-            font-family: 'Playfair Display', serif;
-            font-size: 5rem;
-            color: var(--gold);
-            opacity: .35;
-            line-height: .5;
-            margin-bottom: 1.5rem;
-        }
-
-        .quote-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.18rem;
-            color: rgba(255,255,255,.88);
-            line-height: 1.88;
-            font-style: italic;
-            margin-bottom: 2rem;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
         }
 
         .quote-author { display: flex; align-items: center; gap: .9rem; }
@@ -558,19 +534,6 @@
             text-transform: uppercase;
             font-weight: 500;
         }
-
-        .why-numbers {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-top: 2.8rem;
-            padding-top: 2.5rem;
-            border-top: 1px solid rgba(255,255,255,.08);
-            text-align: center;
-        }
-
-        .why-num { font-family: 'Inter', sans-serif; font-size: 2.8rem; font-weight: 700; color: var(--gold); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-        .why-num-label { font-size: .8rem; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .08em; }
 
         /* ── TEAM ── */
         #tim { background: var(--white); }
@@ -1189,7 +1152,7 @@
                     <span class="quote-name" data-i18n="quote_author">Advokatska kancelarija Petrović</span>
                 </div>
 
-                <div style="margin-top:2.5rem">
+                <div>
                     <a href="#kontakt" class="btn btn-primary" style="width:100%;justify-content:center">
                         <i class="fas fa-phone"></i>
                         <span data-i18n="why_cta">Kontakt</span>
