@@ -811,49 +811,95 @@
 
         /* Review CTA */
         .review-wrap {
-            background: var(--white);
-            border: 1px solid var(--border);
+            background: var(--navy);
+            border: 1px solid rgba(200,169,81,.18);
             border-radius: 3px;
-            padding: 3rem;
-            text-align: center;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            position: relative;
+            overflow: hidden;
+            align-self: start;
+        }
+
+        .review-wrap::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 10% 90%, rgba(200,169,81,.09) 0%, transparent 55%),
+                radial-gradient(ellipse at 90% 10%, rgba(200,169,81,.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .review-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .review-quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: .65;
+            color: rgba(200,169,81,.18);
+            font-weight: 700;
+            margin-bottom: .4rem;
+            user-select: none;
         }
 
         .review-stars {
             color: var(--gold);
-            font-size: 1.5rem;
+            font-size: .95rem;
             letter-spacing: .25rem;
-            margin-bottom: 1.2rem;
+            margin-bottom: 1rem;
         }
 
         .review-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.7rem;
-            color: var(--navy);
-            margin-bottom: .8rem;
+            font-size: 1.35rem;
+            color: var(--white);
+            margin-bottom: 0;
+            font-weight: 700;
+        }
+
+        .review-divider {
+            width: 36px; height: 2px;
+            background: var(--gold);
+            margin: .9rem auto 1rem;
         }
 
         .review-text {
-            font-size: .95rem;
-            color: var(--text-light);
+            font-size: .88rem;
+            color: rgba(255,255,255,.62);
             line-height: 1.8;
-            margin-bottom: 2rem;
-            max-width: 380px;
+            margin-bottom: 1.5rem;
+            max-width: 340px;
         }
 
         .review-btn {
-            background: #4285F4;
+            background: transparent;
             color: var(--white);
+            border: 1px solid rgba(200,169,81,.4);
         }
 
         .review-btn:hover {
-            background: #3367D6;
-            color: var(--white);
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
             transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(66,133,244,.3);
+            box-shadow: 0 10px 28px rgba(200,169,81,.22);
+        }
+
+        .review-note {
+            margin-top: 1rem;
+            font-size: .73rem;
+            color: rgba(255,255,255,.3);
+            letter-spacing: .04em;
         }
 
         /* ── FOOTER ── */
@@ -1384,21 +1430,26 @@
 
             <!-- Right col: review CTA -->
             <div class="review-wrap fade-up fd2">
-                <div class="review-stars">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <div class="review-inner">
+                    <div class="review-quote-mark">"</div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="review-title" data-i18n="review_title">Ocenite nas</h3>
+                    <div class="review-divider"></div>
+                    <p class="review-text" data-i18n="review_text">
+                        Ako ste bili zadovoljni našom uslugom, vaše mišljenje nam mnogo znači.
+                        Podelite svoje iskustvo i pomozite drugima koji traže pouzdanu pravnu pomoć.
+                    </p>
+                    <a href="https://search.google.com/local/writereview?placeid=ChIJB-ehlA5hWUcRH9gNXM09NnA"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn review-btn">
+                        <i class="fab fa-google"></i>
+                        <span data-i18n="review_btn">Ostavite recenziju na Google-u</span>
+                    </a>
+                    <p class="review-note">Vaše iskustvo pomaže drugima da nađu pouzdanu pravnu pomoć</p>
                 </div>
-                <h3 class="review-title" data-i18n="review_title">Ocenite nas</h3>
-                <p class="review-text" data-i18n="review_text">
-                    Ako ste bili zadovoljni našom uslugom, vaše mišljenje nam mnogo znači.
-                    Podelite svoje iskustvo i pomozite drugima koji traže pouzdanu pravnu pomoć.
-                </p>
-                <a href="https://search.google.com/local/writereview?placeid=ChIJB-ehlA5hWUcRH9gNXM09NnA"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-primary review-btn">
-                    <i class="fab fa-google"></i>
-                    <span data-i18n="review_btn">Ostavite recenziju na Google-u</span>
-                </a>
             </div>
         </div>
     </div>
