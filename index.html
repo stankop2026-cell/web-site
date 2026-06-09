@@ -12,6 +12,7 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://advokatipetrovicloznica.rs/">
     <meta property="og:title" content="Advokatska kancelarija Petrović | Loznica">
     <meta property="og:description" content="Stručna pravna pomoć — krivično pravo, građansko-pravni sporovi, upis u katastar. Više od 40 godina iskustva.">
     <meta property="og:locale" content="sr_RS">
@@ -27,23 +28,37 @@
     {
         "@context": "https://schema.org",
         "@type": "LegalService",
+        "@id": "https://advokatipetrovicloznica.rs/",
         "name": "Advokatska kancelarija Petrović",
         "description": "Advokatska kancelarija Petrović — stručna pravna pomoć u oblasti krivičnog prava, građansko-pravnih sporova i upisa u katastar.",
+        "url": "https://advokatipetrovicloznica.rs/",
         "telephone": ["+381693101168", "+381638750451"],
         "email": "draganpetrovicgdobric@gmail.com",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Pop Lukina 8",
             "addressLocality": "Loznica",
+            "addressRegion": "Mačvanski okrug",
             "addressCountry": "RS"
         },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 44.5305223,
+            "longitude": 19.2221768
+        },
+        "hasMap": "https://www.google.com/maps/place/Advokatska+Kancelarija+Petrovi%C4%87/@44.5305223,19.2221768,17z",
+        "sameAs": "https://www.google.com/maps/place/Advokatska+Kancelarija+Petrovi%C4%87/@44.5305223,19.2221768,17z",
         "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
             "opens": "09:00",
             "closes": "17:00"
         },
-        "areaServed": "RS",
+        "areaServed": [
+            {"@type": "City", "name": "Loznica"},
+            {"@type": "City", "name": "Šabac"},
+            {"@type": "AdministrativeArea", "name": "Mačvanski okrug"}
+        ],
         "memberOf": {
             "@type": "Organization",
             "name": "Advokatska komora Šabac"
